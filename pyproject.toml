@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diffdigest"
+version = "0.1.0"
+description = "Turn git diffs into PR descriptions, changelogs, and commit messages — with local secret redaction."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "GEMMA WORKS" }]
+dependencies = [
+    "google-genai>=1.0.0",
+    "openai>=1.50.0",
+]
+
+[project.scripts]
+diffdigest = "diffdigest.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
